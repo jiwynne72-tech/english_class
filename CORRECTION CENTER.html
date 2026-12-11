@@ -134,17 +134,6 @@ button {
   color: #333;
 }
 
-/* TIMER */
-#timer {
-  font-size: clamp(16px, 3.5vw, 22px);
-  margin-bottom: 10px;
-  color: black;
-}
-
-#timer.warning {
-  color: red;
-}
-
 /* HIGHLIGHTS */
 .highlight-grammar { color: #3498db; font-weight: 900; }
 .highlight-fact { color: #e67e22; font-weight: 900; }
@@ -206,8 +195,6 @@ button {
 </div>
 
 <div class="container hidden">
-  <div id="timer">⏱ 15s</div>
-
   <div id="text">Choose a mode</div>
     <p style="font-weight: 600; color: #555; margin-bottom: 15px; font-size: 0.9rem;">
     <i>Identify the grammar and factual mistakes.<br> 
@@ -237,7 +224,6 @@ button {
 const sounds = {
   click: new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3"),
   reveal: new Audio("https://www.soundjay.com/buttons/sounds/button-09.mp3"),
-  timeup: new Audio("https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3")
 };
 
 const easyData = [
@@ -251,7 +237,7 @@ const easyData = [
   { text: `The Atlantic Ocean is the <span class="fact">largest</span> ocean and <span class="grammar">cover</span> a vast area of Earth.`, img: "https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=800&q=80" },
   { text: `Bees produce <span class="fact">milk</span> and <span class="grammar">helps</span> pollinate plants.`, img: "https://images.unsplash.com/photo-1581447110850-2508118029e2?auto=format&fit=crop&w=800&q=80" },
   { text: `The Moon revolves around the <span class="fact">Sun</span> and <span class="grammar">take</span> about a month to orbit Earth.`, img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80" },
-  { text: `Humans have <span class="fact">four</span> lungs and <span class="grammar">use</span> them to breathe oxygen.`, img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80" },
+  { text: `Humans have <span class="fact">four</span> lungs and <span class="grammar">uses</span> them to breathe oxygen.`, img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80" },
   { text: `Chocolate is made from <span class="fact">wheat</span> and <span class="grammar">comes</span> in many different forms.`, img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80" },
   { text: `The Sahara Desert is the <span class="fact">wettest</span> place on Earth and <span class="grammar">receive</span> a lot of rain.`, img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" },
   { text: `Birds have <span class="fact">teeth</span> and <span class="grammar">use</span> them to chew food.`, img: "https://images.unsplash.com/photo-1444464666168-49d633b867ad?auto=format&fit=crop&w=800&q=80" },
@@ -349,33 +335,6 @@ const hardData = [
 
 let data = [];
 let pool = [];
-let timer = null;
-let timeLeft = 15;
-
-function startTimer() {
-  stopTimer();
-  timeLeft = 15;
-  updateTimer();
-  timer = setInterval(() => {
-    timeLeft--;
-    updateTimer();
-    if (timeLeft <= 5) document.getElementById("timer").classList.add("warning");
-    if (timeLeft <= 0) {
-      stopTimer();
-      sounds.timeup.play().catch(()=>{});
-      setTimeout(nextQuestion, 1200);
-    }
-  }, 1000);
-}
-
-function stopTimer() { if (timer) clearInterval(timer); }
-
-function updateTimer() {
-  const el = document.getElementById("timer");
-  el.innerText = "⏱ " + timeLeft + "s";
-  el.classList.remove("warning");
-}
-
 document.getElementById("startBtn").addEventListener("click", () => {
   sounds.click.play().catch(()=>{});
   document.getElementById("introScreen").classList.add("hidden");
@@ -442,12 +401,10 @@ function loadQuestion(item) {
   
   imageBox.classList.add("fade-in-active");
   
-  startTimer();
 } 
 
 function reveal() {
   sounds.reveal.play().catch(()=>{});
-  stopTimer();
   // The image is already visible, so we don't need to change display here
 }
 
@@ -469,7 +426,6 @@ document.getElementById("nextBtn").onclick = () => {
 };
 
 document.getElementById("homeBtn").onclick = () => {
-  stopTimer();
   document.getElementById("modeScreen").classList.add("hidden");
   document.getElementById("introScreen").classList.remove("hidden");
   document.querySelector(".container").classList.add("hidden"); 
