@@ -2,436 +2,1208 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Correction Center</title>
-
 <style>
-body {
-  font-family: 'Segoe UI', sans-serif;
-  margin: 0;
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column; /* Stack container and footer */
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(-45deg, #667eea, #764ba2, #6dd5ed, #2193b0);
-  background-size: 400% 400%;
-  animation: bg 12s ease infinite;
-}
-
-
-.image-placeholder {
-  width: 100%;
-  height: 200px;
-  background: #f0f0f0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 10px;
-  color: #888;
-  font-style: italic;
-  border: 2px dashed #ccc;
-}
-
-/* Animation for fading in */
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.fade-in-active {
-  animation: fadeIn 0.6s ease-out forwards;
-}
-
-/* Ensure the imageBox starts invisible for the script to handle */
-#imageBox { 
-  display: block; /* Changed from none to block */
-  margin-top: 15px; 
-}
-
-/* IMAGE SIZING FIXES */
-#imageBox img {
-  max-width: 100%;
-  max-height: 220px; /* Limits the height so it doesn't dominate the screen */
-  width: auto;
-  height: auto;
-  object-fit: contain;
-  border-radius: 10px;
-  display: block;
-  margin: 0 auto; /* Centers the image */
-}
-
-
-@keyframes bg {
-  0% {background-position: 0% 50%;}
-  50% {background-position: 100% 50%;}
-  100% {background-position: 0% 50%;}
-}
-
-/* SCREENS */
-.screen {
-  position: fixed;
-  width: 100%;
-  height: 100%;
-  background: #111;
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  z-index: 9999;
-}
-
-.hidden { display: none; }
-
-/* BUTTONS */
-button {
-  padding: 14px 20px;
-  margin: 6px;
-  border-radius: 12px;
-  border: none;
-  font-weight: bold;
-  font-size: clamp(14px, 3.5vw, 18px);
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-#startBtn { background: #e67e22; color: white; }
-.modeBtn { background: #3498db; color: white; }
-
-#grammarBtn { background: #3498db; color: white; }
-#factBtn { background: #e67e22; color: white; }
-
-/* ADJUSTED BUTTON COLORS */
-#nextBtn { background: #808080; color: white; }
-#homeBtn { background: #808080; color: white; }
-
-#nextBtn:hover, #homeBtn:hover {
-  background: #555555;
-}
-
-/* CONTAINER */
-.container {
-  background: white;
-  width: 95%;
-  max-width: 800px;
-  padding: 20px;
-  border-radius: 20px;
-  text-align: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-  margin-bottom: 20px; /* Space for footer */
-}
-
-/* TEXT */
-#text {
-  font-size: clamp(18px, 4vw, 26px);
-  font-weight: 700;
-  line-height: 1.6;
-  margin-bottom: 10px; /* Reduced from 20px to tighten the gap */
-  min-height: 60px;    /* Reduced from 120px to remove the empty space */
-  color: #333;
-}
-
-/* HIGHLIGHTS */
-.highlight-grammar { color: #3498db; font-weight: 900; }
-.highlight-fact { color: #e67e22; font-weight: 900; }
-
-/* IMAGE */
-#imageBox { 
-  display: block; 
-  margin-top: 15px;
-  opacity: 0; /* Starts at 0 so it can fade in via the animation class */
-}
-
-/* FOOTER STYLES */
-.footer {
-  width: 100%;
-  text-align: center;
-  color: white;
-  padding: 10px 0;
-  font-size: 7pt; /* Font size set to 7pt */
-}
-.footer a {
-  color: #ddd;
-  text-decoration: underline;
-}
-
-/* MOBILE IMPROVEMENTS */
-@media (max-width: 600px) {
-  .container {
-    padding: 15px;
-    border-radius: 12px;
+  :root {
+    --bg-dark: #0f172a;
+    --bg-gradient: radial-gradient(circle at 15% 20%, #1e293b 0%, #0f172a 55%, #020617 100%);
+    --card-bg: #ffffff;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --grammar-color: #2563eb;
+    --grammar-bg: #dbeafe;
+    --fact-color: #ea580c;
+    --fact-bg: #ffedd5;
+    --easy-color: #10b981;
+    --med-color: #f59e0b;
+    --hard-color: #ef4444;
+    --footer-height: 46px;
   }
-  button {
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg-gradient);
+    color: var(--text-main);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 16px calc(var(--footer-height) + 16px) 16px;
+    overflow-x: hidden;
+  }
+
+  /* Subtle decorative grid overlay */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* SCREENS */
+  .screen {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    margin: 8px 0;
+    max-width: 760px;
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 24px;
+    padding: 36px 28px;
+    text-align: center;
+    color: #f8fafc;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+    animation: fadeUp 0.4s ease-out;
   }
-}
+
+  .hidden {
+    display: none !important;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* BADGE & TYPOGRAPHY */
+  .badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+    background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 3.5vw, 2rem);
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    color: #cbd5e1;
+    line-height: 1.6;
+    max-width: 560px;
+    margin: 0 auto 26px auto;
+  }
+
+  .legend-pills {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .pill {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 6px 14px;
+    border-radius: 10px;
+  }
+
+  .pill-grammar {
+    background: rgba(37, 99, 235, 0.25);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.4);
+  }
+
+  .pill-fact {
+    background: rgba(234, 88, 12, 0.25);
+    color: #fdba74;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+  }
+
+  /* BUTTONS */
+  button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 14px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+
+  #startBtn {
+    background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+    color: white;
+    font-size: 1.1rem;
+    padding: 15px 40px;
+    box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.5);
+  }
+
+  #startBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(234, 88, 12, 0.65);
+  }
+
+  /* LEVEL GRID */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .modeBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 14px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: white;
+    border-radius: 18px;
+  }
+
+  .modeBtn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .modeBtn .level-title {
+    font-size: 1.2rem;
+    margin-bottom: 4px;
+  }
+
+  .modeBtn .level-desc {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #94a3b8;
+  }
+
+  .modeBtn[data-mode="easy"] { border-top: 4px solid var(--easy-color); }
+  .modeBtn[data-mode="medium"] { border-top: 4px solid var(--med-color); }
+  .modeBtn[data-mode="hard"] { border-top: 4px solid var(--hard-color); }
+
+  /* GAME CONTAINER */
+  .container {
+    position: relative;
+    z-index: 1;
+    background: var(--card-bg);
+    width: 100%;
+    max-width: 820px;
+    border-radius: 24px;
+    padding: 22px 26px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: fadeUp 0.35s ease-out;
+  }
+
+  /* TOP BAR INSIDE GAME */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .level-tag {
+    padding: 4px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    color: white;
+  }
+
+  .tag-easy { background: var(--easy-color); }
+  .tag-medium { background: var(--med-color); }
+  .tag-hard { background: var(--hard-color); }
+
+  .instruction-hint {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+  }
+
+  /* STATEMENT DISPLAY */
+  #text {
+    font-size: clamp(1.2rem, 3.2vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.55;
+    color: #0f172a;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 16px;
+    min-height: 105px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 6px;
+  }
+
+  #text span {
+    transition: all 0.25s ease;
+    border-radius: 6px;
+  }
+
+  /* HIGHLIGHTS */
+  .highlight-grammar {
+    color: var(--grammar-color);
+    background: var(--grammar-bg);
+    padding: 1px 7px;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+  }
+
+  .highlight-fact {
+    color: var(--fact-color);
+    background: var(--fact-bg);
+    padding: 1px 7px;
+    box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25);
+  }
+
+  /* EXPLANATION / ANSWER BOX */
+  #answerBox {
+    background: #f1f5f9;
+    border-left: 4px solid #0f172a;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    text-align: left;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #334155;
+  }
+
+  #answerBox p {
+    margin: 4px 0;
+  }
+
+  .ans-g { color: var(--grammar-color); font-weight: 700; }
+  .ans-f { color: var(--fact-color); font-weight: 700; }
+
+  /* ACTION CONTROLS */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .controls button {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  #grammarBtn {
+    background: var(--grammar-color);
+    color: white;
+  }
+  #grammarBtn:hover { background: #1d4ed8; }
+
+  #factBtn {
+    background: var(--fact-color);
+    color: white;
+  }
+  #factBtn:hover { background: #c2410c; }
+
+  #fixBtn {
+    background: #0f172a;
+    color: white;
+  }
+  #fixBtn:hover { background: #334155; }
+
+  #nextBtn {
+    background: #10b981;
+    color: white;
+  }
+  #nextBtn:hover { background: #059669; }
+
+  #homeBtn {
+    background: #e2e8f0;
+    color: #334155;
+  }
+  #homeBtn:hover { background: #cbd5e1; }
+
+  /* IMAGE BOX */
+  #imageBox {
+    margin-top: 8px;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+  }
+
+  #imageBox.visible {
+    opacity: 1;
+  }
+
+  #imageBox img {
+    max-width: 100%;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+    margin: 0 auto;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  }
+
+  .image-placeholder {
+    width: 100%;
+    height: 140px;
+    background: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    color: #64748b;
+    font-size: 0.9rem;
+    border: 1px dashed #cbd5e1;
+  }
+
+  /* ALWAYS-VISIBLE COMPACT FOOTER */
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: var(--footer-height);
+    background: rgba(2, 6, 23, 0.92);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 6px 12px;
+    font-size: 11px;
+    z-index: 10000;
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: #f8fafc;
+  }
+
+  .footer-logo {
+    height: 22px;
+    width: auto;
+    border-radius: 4px;
+    object-fit: contain;
+    background: white;
+    padding: 1px;
+  }
+
+  .footer-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 12px;
+  }
+
+  .footer a {
+    color: #cbd5e1;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 500;
+    transition: color 0.15s ease;
+  }
+
+  .footer a:hover {
+    color: #38bdf8;
+  }
+
+  .footer svg {
+    width: 13px;
+    height: 13px;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  .icon-wa { color: #25D366; }
+  .icon-fb { color: #1877F2; }
+  .icon-yt { color: #FF0000; }
+  .icon-li { color: #0A66C2; }
+
+  /* MOBILE RESPONSIVE */
+  @media (max-width: 640px) {
+    .mode-grid {
+      grid-template-columns: 1fr;
+    }
+    .container {
+      padding: 16px;
+      border-radius: 18px;
+    }
+    .controls button {
+      flex: 1 1 45%;
+      justify-content: center;
+      padding: 11px 12px;
+      font-size: 0.88rem;
+    }
+    #nextBtn, #homeBtn {
+      flex: 1 1 45%;
+    }
+    .footer {
+      font-size: 10px;
+      gap: 6px 10px;
+      padding: 5px 8px;
+    }
+  }
 </style>
 </head>
-
 <body>
 
+<!-- INTRO SCREEN -->
 <div id="introScreen" class="screen">
-  <div>
-    <h1>WELCOME TO THE CORRECTION CENTER!</h1>
-    <p style="font-size: clamp(16px, 3vw, 20px); max-width: 80%; margin: 0 auto 20px auto; color: #ddd;">
-      In this game you will see a series of statements.<br> Each statement contains one factual and one grammar mistake. <br>
-      The question is: <strong>'Can You Find Them?'</strong><br>.... ARE YOU READY?
-    </p><p style="font-weight: 600; color: #555; margin-bottom: 15px; font-size: 0.9rem;">
-  </p>  
-    <button id="startBtn">START</button>
-  </div>
-</div>
-
-<div id="modeScreen" class="screen hidden">
-  <div>
-    <h2>Select Mode</h2>
-    <button class="modeBtn">Easy</button>
-    <button class="modeBtn">Hard</button>
-  </div>
-</div>
-
-<div class="container hidden">
-  <div id="text">Choose a mode</div>
-    <p style="font-weight: 600; color: #555; margin-bottom: 15px; font-size: 0.9rem;">
-    <i>Identify the grammar and factual mistakes.<br> 
-    Click the buttons to check your answers.</i>
+  <span class="badge">Language &amp; Logic Challenge</span>
+  <h1>THE CORRECTION CENTER</h1>
+  <p class="subtitle">
+    Every statement contains <strong>one grammar mistake</strong> and <strong>one factual mistake</strong>.<br>
+    Read carefully, spot both errors, and test your knowledge!
   </p>
-  <button id="grammarBtn">Grammar</button>
-  <button id="factBtn">Fact</button>
-  <br>
-  <button id="nextBtn">Next</button>
-  <button id="homeBtn">Home</button>
+  <div class="legend-pills">
+    <span class="pill pill-grammar">1 Grammar Error</span>
+    <span class="pill pill-fact">1 Factual Error</span>
+  </div>
+  <button id="startBtn">START GAME</button>
+</div>
+
+<!-- MODE SELECT SCREEN -->
+<div id="modeScreen" class="screen hidden">
+  <span class="badge">Difficulty Level</span>
+  <h2>Choose Your Level</h2>
+  <p class="subtitle" style="margin-bottom: 10px;">25 statements per level. Pick your challenge:</p>
+  <div class="mode-grid">
+    <button class="modeBtn" data-mode="easy">
+      <span class="level-title" style="color: #34d399;">Easier</span>
+      <span class="level-desc">A1–A2 • Clear grammar &amp; everyday facts</span>
+    </button>
+    <button class="modeBtn" data-mode="medium">
+      <span class="level-title" style="color: #fbbf24;">Medium</span>
+      <span class="level-desc">B1 • Clauses, tenses &amp; world knowledge</span>
+    </button>
+    <button class="modeBtn" data-mode="hard">
+      <span class="level-title" style="color: #f87171;">Hard</span>
+      <span class="level-desc">B2–C1 • Subtle grammar &amp; tricky facts</span>
+    </button>
+  </div>
+</div>
+
+<!-- MAIN GAME CONTAINER -->
+<div id="gameContainer" class="container hidden">
+  <div class="top-bar">
+    <span id="levelBadge" class="level-tag tag-easy">Easier</span>
+    <span id="counterText">Statement 1 of 25</span>
+  </div>
+
+  <p class="instruction-hint">Find <strong>one grammar mistake</strong> and <strong>one factual mistake</strong>, then click to reveal.</p>
+
+  <div id="text">Loading statement...</div>
+
+  <div id="answerBox" class="hidden">
+    <p><span class="ans-g">Grammar Fix:</span> <span id="grammarFixText"></span></p>
+    <p><span class="ans-f">Fact Fix:</span> <span id="factFixText"></span></p>
+  </div>
+
+  <div class="controls">
+    <button id="grammarBtn">Show Grammar</button>
+    <button id="factBtn">Show Fact</button>
+    <button id="fixBtn">Show Solutions</button>
+    <button id="nextBtn">Next &rarr;</button>
+    <button id="homeBtn">Levels</button>
+  </div>
 
   <div id="imageBox">
-    <img id="image">
+    <img id="image" alt="Statement visual clue">
   </div>
 </div>
 
+<!-- ALWAYS-VISIBLE COMPACT FOOTER -->
 <footer class="footer">
-<p>
-  © 2026 James Wynne - 
-  <a href="mailto:jiwynne72@gmail.com" style="color:#06d6a0;">email</a> - 
-  <a href="https://jwynne.wixsite.com/english" style="color:#06d6a0;" target="_blank">website</a>
-</p>
+  <div class="footer-brand">
+    <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW Logo" class="footer-logo">
+  </div>
+  <div class="footer-links">
+    <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+      web
+    </a>
+    <a href="mailto:jwenglish@outlook.it">
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      email
+    </a>
+    <a href="https://wa.me/393515316723" target="_blank" rel="noopener">
+      <svg class="icon-wa" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2z"/></svg>
+      whatsapp
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener">
+      <svg class="icon-fb" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+      fb
+    </a>
+    <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener">
+      <svg class="icon-yt" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+      youtube
+    </a>
+    <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener">
+      <svg class="icon-li" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+      linkedin
+    </a>
+  </div>
 </footer>
 
 <script>
-// 🔊 SOUND
+// BUILT-IN WEB AUDIO SYNTHESIZER (Reliable offline/online sound effects)
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, type, duration, vol = 0.08) {
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
 const sounds = {
-  click: new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3"),
-  reveal: new Audio("https://www.soundjay.com/buttons/sounds/button-09.mp3"),
+  click: () => playTone(520, 'sine', 0.08, 0.06),
+  reveal: () => {
+    playTone(587.33, 'triangle', 0.12, 0.08);
+    setTimeout(() => playTone(880, 'triangle', 0.18, 0.08), 80);
+  }
 };
 
+// 25 VERIFIED STATEMENTS PER LEVEL (75 TOTAL)
 const easyData = [
-  { text: `Isaac Newton saw a <span class="fact">pear</span> fall from a tree, and it <span class="grammar">inspire</span> him to begin thinking about gravity and motion.`, img: "https://images.unsplash.com/photo-1568386453619-84c39639c4a9?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Earth is the <span class="fact">largest</span> planet in our solar system and <span class="grammar">have</span> a single moon that orbits it.`, img: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=800&q=80" },
-  { text: `Mars is known as the <span class="fact">blue</span> planet and <span class="grammar">have</span> been studied by many space missions.`, img: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80" },
-  { text: `Fish can breathe on <span class="fact">land</span> and <span class="grammar">lives</span> in water using their gills.`, img: "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Statue of Liberty is located in <span class="fact">London</span> and <span class="grammar">stand</span> as a symbol of freedom.`, img: "https://images.unsplash.com/photo-1502104034360-73176bb1e92e?auto=format&fit=crop&w=800&q=80" },
-  { text: `Elephants are the <span class="fact">smallest</span> land animals and <span class="grammar">weigh</span> several tons.`, img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human body <span class="grammar">contain</span> around <span class="fact">100</span> muscles that help with movement.`, img: "https://images.unsplash.com/photo-1532634896-267095c6d9a3?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Atlantic Ocean is the <span class="fact">largest</span> ocean and <span class="grammar">cover</span> a vast area of Earth.`, img: "https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=800&q=80" },
-  { text: `Bees produce <span class="fact">milk</span> and <span class="grammar">helps</span> pollinate plants.`, img: "https://images.unsplash.com/photo-1581447110850-2508118029e2?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Moon revolves around the <span class="fact">Sun</span> and <span class="grammar">take</span> about a month to orbit Earth.`, img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80" },
-  { text: `Humans have <span class="fact">four</span> lungs and <span class="grammar">uses</span> them to breathe oxygen.`, img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80" },
-  { text: `Chocolate is made from <span class="fact">wheat</span> and <span class="grammar">comes</span> in many different forms.`, img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Sahara Desert is the <span class="fact">wettest</span> place on Earth and <span class="grammar">receive</span> a lot of rain.`, img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" },
-  { text: `Birds have <span class="fact">teeth</span> and <span class="grammar">use</span> them to chew food.`, img: "https://images.unsplash.com/photo-1444464666168-49d633b867ad?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human eye can see in <span class="fact">complete darkness</span> and <span class="grammar">detected</span> all colours clearly.`, img: "https://images.unsplash.com/photo-1544485340-799fc4536415?auto=format&fit=crop&w=800&q=80" },
-  { text: `Venus is the <span class="fact">coldest</span> planet and <span class="grammar">have</span> thick clouds.`, img: "https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?auto=format&fit=crop&w=800&q=80" },
-  { text: `Trees produce <span class="fact">helium</span> and <span class="grammar">helps</span> clean the air.`, img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Eiffel Tower is in <span class="fact">Rome</span> and <span class="grammar">attract</span> many visitors.`, img: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" },
-  { text: `A week has <span class="fact">five</span> days and <span class="grammar">include</span> weekends.`, img: "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human heart is in the <span class="fact">head</span> and <span class="grammar">pump</span> blood around the body.`, img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Cats are the only <span class="fact">cold blooded mammals</span> and <span class="grammar">lays</span> eggs to reproduce.`, img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" },
-  { text: `Rain <span class="fact">falls upwards</span> and <span class="grammar">form</span> clouds in the sky.`, img: "https://images.unsplash.com/photo-1534274988757-a28bf1a539d7?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Sun rises in the <span class="fact">west</span> and <span class="grammar">set</span> in the east.`, img: "https://images.unsplash.com/photo-1470252649358-96957c053e9a?auto=format&fit=crop&w=800&q=80" },
-  { text: `Cars run on <span class="fact">water</span> and <span class="grammar">use</span> engines to move.`, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Snow is <span class="fact">hot</span> and <span class="grammar">feel</span> warm to the touch.`, img: "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=800&q=80" },
-  { text: `The ocean is made of <span class="fact">fresh water</span> and <span class="grammar">contain</span> many fish.`, img: "https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=800&q=80" },
-  { text: `A circle has <span class="fact">corners</span> and <span class="grammar">have</span> straight edges.`, img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" },
-  { text: `Fire is <span class="fact">warm</span> and <span class="grammar">produce</span> no heat.`, img: "https://images.unsplash.com/photo-1481349518771-20055b2a7b24?auto=format&fit=crop&w=800&q=80" },
-  { text: `Some humans can breathe <span class="fact">underwater</span> and <span class="grammar">survival</span> without oxygen.`, img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" },
-  { text: `The sky is <span class="fact">green</span> and <span class="grammar">look</span> bright during the day.`, img: "https://images.unsplash.com/photo-1532978379173-523e16f371f2?auto=format&fit=crop&w=800&q=80" },
-  { text: `The capital of France is <span class="fact">Lyon</span>, and it <span class="grammar">are</span> famous for landmarks like the Eiffel Tower.`, img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" },
-  { text: `Water boils at <span class="fact">90</span> degrees Celsius and <span class="grammar">begin</span> to turn into steam when heated.`, img: "https://images.unsplash.com/photo-1542103551-698d93e84646?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Earth <span class="grammar">orbit</span> the <span class="fact">Moon</span> once every year, creating the seasons.`, img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" },
-  { text: `Shakespeare wrote many plays and often <span class="grammar">explore</span> themes of love and power in works like <span class="fact">Dracula</span>.`, img: "https://images.unsplash.com/photo-1583345227144-83540fef04b9?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Amazon River is the <span class="fact">longest</span> river and <span class="grammar">support</span> a large ecosystem.`, img: "https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=800&q=80" },
-  { text: `Mount Everest is in <span class="fact">India</span> and attracts climbers who <span class="grammar">wants</span> to reach the top.`, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human body <span class="grammar">have</span> <span class="fact">506</span> bones that help support movement.`, img: "https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Light travels <span class="grammar">slowers</span> than <span class="fact">sound</span>, which explains lightning delays.`, img: "https://images.unsplash.com/photo-1472141521881-95d0e87e2e39?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Great Wall of China <span class="grammar">stretch</span> thousands of miles across the country and ends in <span class="fact">Russia</span>.`, img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Sun is a <span class="fact">planet</span> and <span class="grammar">provide</span> light and heat to Earth.`, img: "https://images.unsplash.com/photo-1529788295308-1eace6f67388?auto=format&fit=crop&w=800&q=80" },
-  { text: `Penguins can <span class="fact">fly</span> short distances and <span class="grammar">lives</span> in cold regions.`, img: "https://images.unsplash.com/photo-1517783999520-f068d7431a60?auto=format&fit=crop&w=800&q=80" },
-  { text: `Einstein developed the theory of <span class="fact">evolution</span> and <span class="grammar">change</span> science.`, img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" }
+  {
+    text: `The capital of France is <span class="fact">Lyon</span>, and it <span class="grammar">are</span> famous for the Eiffel Tower.`,
+    grammarFix: `"are" &rarr; "is" (singular subject "it").`,
+    factFix: `The capital of France is Paris, not Lyon.`,
+    img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Sun rises in the <span class="fact">west</span> and <span class="grammar">set</span> in the east every evening.`,
+    grammarFix: `"set" &rarr; "sets" (third-person singular present simple).`,
+    factFix: `The Sun rises in the east and sets in the west.`,
+    img: "https://images.unsplash.com/photo-1470252649358-96957c053e9a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Bees produce <span class="fact">milk</span> and <span class="grammar">helps</span> pollinate flowers in spring.`,
+    grammarFix: `"helps" &rarr; "help" (plural subject "Bees").`,
+    factFix: `Bees produce honey, not milk.`,
+    img: "https://images.unsplash.com/photo-1581447110850-2508118029e2?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `A standard week has <span class="fact">five</span> days and <span class="grammar">include</span> Saturday and Sunday.`,
+    grammarFix: `"include" &rarr; "includes" (singular subject "A standard week").`,
+    factFix: `A week has seven days, not five.`,
+    img: "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Fish breathe underwater using gills and <span class="grammar">lives</span> on <span class="fact">land</span>.`,
+    grammarFix: `"lives" &rarr; "live" (plural subject "Fish").`,
+    factFix: `Fish live in water, not on land.`,
+    img: "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Statue of Liberty is in <span class="fact">London</span> and <span class="grammar">stand</span> on an island.`,
+    grammarFix: `"stand" &rarr; "stands" (singular subject "The Statue of Liberty").`,
+    factFix: `The Statue of Liberty is in New York Harbor, USA.`,
+    img: "https://images.unsplash.com/photo-1502104034360-73176bb1e92e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Humans normally have <span class="fact">four</span> lungs and <span class="grammar">uses</span> them to breathe oxygen.`,
+    grammarFix: `"uses" &rarr; "use" (plural subject "Humans").`,
+    factFix: `Humans have two lungs, not four.`,
+    img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Chocolate is made from <span class="fact">potatoes</span> and <span class="grammar">taste</span> sweet when sugar is added.`,
+    grammarFix: `"taste" &rarr; "tastes" (uncountable singular subject "Chocolate").`,
+    factFix: `Chocolate is made from cacao (cocoa) beans, not potatoes.`,
+    img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Elephants are the <span class="fact">smallest</span> land animals and <span class="grammar">has</span> long trunks.`,
+    grammarFix: `"has" &rarr; "have" (plural subject "Elephants").`,
+    factFix: `Elephants are the largest living land animals.`,
+    img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Eiffel Tower is in <span class="fact">Rome</span> and <span class="grammar">attract</span> millions of tourists every year.`,
+    grammarFix: `"attract" &rarr; "attracts" (singular subject "The Eiffel Tower").`,
+    factFix: `The Eiffel Tower is in Paris, France.`,
+    img: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `A triangle has <span class="fact">four</span> straight sides and <span class="grammar">have</span> three corners.`,
+    grammarFix: `"have" &rarr; "has" (singular subject "A triangle").`,
+    factFix: `A triangle has three sides, not four.`,
+    img: "https://images.unsplash.com/photo-1518331647614-7a1f04cd34cf?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Oceans are filled with <span class="fact">fresh water</span> and <span class="grammar">covers</span> most of the Earth.`,
+    grammarFix: `"covers" &rarr; "cover" (plural subject "Oceans").`,
+    factFix: `Oceans are filled with salt water, not fresh water.`,
+    img: "https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Penguins are birds that <span class="grammar">lives</span> in Antarctica and <span class="fact">fly</span> across the ocean.`,
+    grammarFix: `"lives" &rarr; "live" (plural antecedent "birds").`,
+    factFix: `Penguins are flightless birds; they swim instead of flying.`,
+    img: "https://images.unsplash.com/photo-1517783999520-f068d7431a60?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Spiders have <span class="fact">six</span> legs and <span class="grammar">uses</span> silk to spin webs.`,
+    grammarFix: `"uses" &rarr; "use" (plural subject "Spiders").`,
+    factFix: `Spiders are arachnids and have eight legs, not six.`,
+    img: "https://images.unsplash.com/photo-1533038590840-1cde6e668a91?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The human heart is in the <span class="fact">stomach</span> and <span class="grammar">pump</span> blood around the body.`,
+    grammarFix: `"pump" &rarr; "pumps" (singular subject "The human heart").`,
+    factFix: `The heart is located in the chest, not the stomach.`,
+    img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Mars is known as the <span class="fact">Green</span> Planet and <span class="grammar">orbit</span> the Sun.`,
+    grammarFix: `"orbit" &rarr; "orbits" (singular subject "Mars").`,
+    factFix: `Mars is known as the Red Planet due to iron oxide on its surface.`,
+    img: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Cows eat <span class="fact">meat</span> and <span class="grammar">produces</span> milk on farms.`,
+    grammarFix: `"produces" &rarr; "produce" (plural subject "Cows").`,
+    factFix: `Cows are herbivores that eat grass and hay, not meat.`,
+    img: "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `A normal year <span class="grammar">have</span> <span class="fact">10</span> months from January to December.`,
+    grammarFix: `"have" &rarr; "has" (singular subject "A normal year").`,
+    factFix: `A year has 12 months, not 10.`,
+    img: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Kangaroos live in <span class="fact">Canada</span> and <span class="grammar">jumps</span> using their strong back legs.`,
+    grammarFix: `"jumps" &rarr; "jump" (plural subject "Kangaroos").`,
+    factFix: `Kangaroos are native to Australia, not Canada.`,
+    img: "https://images.unsplash.com/photo-1551272744-1ba0f5557941?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Ice is <span class="fact">hot</span> water that <span class="grammar">freeze</span> below zero degrees Celsius.`,
+    grammarFix: `"freeze" &rarr; "freezes" (singular subject "water").`,
+    factFix: `Ice is frozen (solid) water, not hot water.`,
+    img: "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Colosseum is in <span class="fact">Madrid</span> and <span class="grammar">welcome</span> millions of visitors every year.`,
+    grammarFix: `"welcome" &rarr; "welcomes" (singular subject "The Colosseum").`,
+    factFix: `The Colosseum is in Rome, Italy, not Madrid.`,
+    img: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Giraffes have very <span class="fact">short</span> necks and <span class="grammar">eats</span> leaves from tall trees.`,
+    grammarFix: `"eats" &rarr; "eat" (plural subject "Giraffes").`,
+    factFix: `Giraffes have extremely long necks, not short ones.`,
+    img: "https://images.unsplash.com/photo-1547721064-da6cfb341d50?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Bananas are <span class="fact">blue</span> when ripe and <span class="grammar">grows</span> in warm tropical climates.`,
+    grammarFix: `"grows" &rarr; "grow" (plural subject "Bananas").`,
+    factFix: `Ripe bananas are yellow, not blue.`,
+    img: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `A bicycle <span class="grammar">have</span> <span class="fact">four</span> wheels and is powered by pedals.`,
+    grammarFix: `"have" &rarr; "has" (singular subject "A bicycle").`,
+    factFix: `A bicycle has two wheels, not four.`,
+    img: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Dogs are loyal pets that <span class="grammar">barks</span> loudly and <span class="fact">lay eggs</span>.`,
+    grammarFix: `"barks" &rarr; "bark" (plural antecedent "pets").`,
+    factFix: `Dogs are mammals that give birth to live puppies; they do not lay eggs.`,
+    img: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=800&q=80"
+  }
+];
+
+const mediumData = [
+  {
+    text: `Isaac Newton saw a <span class="fact">pear</span> fall from a tree, and it <span class="grammar">inspire</span> him to study gravity.`,
+    grammarFix: `"inspire" &rarr; "inspired" (past simple tense needed to match "saw").`,
+    factFix: `According to the famous account, Newton saw an apple fall, not a pear.`,
+    img: "https://images.unsplash.com/photo-1568386453619-84c39639c4a9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Pure water boils at <span class="fact">80</span> degrees Celsius and <span class="grammar">turn</span> into steam at sea level.`,
+    grammarFix: `"turn" &rarr; "turns" (singular subject "Pure water").`,
+    factFix: `At standard sea-level pressure, pure water boils at 100°C.`,
+    img: "https://images.unsplash.com/photo-1542103551-698d93e84646?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Earth <span class="grammar">orbit</span> the <span class="fact">Moon</span> once every year, which creates our seasons.`,
+    grammarFix: `"orbit" &rarr; "orbits" (singular subject "The Earth").`,
+    factFix: `The Earth orbits the Sun (while the Moon orbits the Earth).`,
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `William Shakespeare wrote <span class="fact">Dracula</span> and <span class="grammar">create</span> many famous English words.`,
+    grammarFix: `"create" &rarr; "created" (past simple tense needed to match "wrote").`,
+    factFix: `Bram Stoker wrote Dracula; Shakespeare wrote Hamlet, Macbeth, and Romeo and Juliet.`,
+    img: "https://images.unsplash.com/photo-1583345227144-83540fef04b9?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Mount Everest is located in <span class="fact">Africa</span> and attracts climbers who <span class="grammar">wants</span> to reach the summit.`,
+    grammarFix: `"wants" &rarr; "want" (plural relative pronoun "who" referring to "climbers").`,
+    factFix: `Mount Everest is in Asia, on the border between Nepal and China (Tibet).`,
+    img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `An adult human skeleton <span class="grammar">contain</span> <span class="fact">506</span> bones that support the body.`,
+    grammarFix: `"contain" &rarr; "contains" (singular subject "An adult human skeleton").`,
+    factFix: `An adult human skeleton normally has 206 bones, not 506.`,
+    img: "https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Light travels <span class="grammar">more slow</span> than <span class="fact">sound</span>, which is why we hear thunder before seeing lightning.`,
+    grammarFix: `"more slow" &rarr; "more slowly" (adverb needed to modify the verb "travels").`,
+    factFix: `Light travels vastly faster than sound, so we see lightning before hearing thunder.`,
+    img: "https://images.unsplash.com/photo-1472141521881-95d0e87e2e39?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Sahara Desert is the <span class="fact">wettest</span> region on Earth and <span class="grammar">receive</span> very little rainfall.`,
+    grammarFix: `"receive" &rarr; "receives" (singular subject "The Sahara Desert").`,
+    factFix: `The Sahara is the world's largest hot desert and one of the driest places on Earth.`,
+    img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Albert Einstein developed the theory of <span class="fact">evolution</span> and <span class="grammar">win</span> the Nobel Prize in 1921.`,
+    grammarFix: `"win" &rarr; "won" (past simple tense for a finished event in 1921).`,
+    factFix: `Charles Darwin developed the theory of evolution; Einstein developed the theory of relativity.`,
+    img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The River Nile flows north through <span class="fact">South America</span> and <span class="grammar">empty</span> into the Mediterranean Sea.`,
+    grammarFix: `"empty" &rarr; "empties" (singular subject "The River Nile").`,
+    factFix: `The River Nile is in northeastern Africa, not South America.`,
+    img: "https://images.unsplash.com/photo-1544131411-ef94669e2f7a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Green plants absorb <span class="fact">helium</span> during photosynthesis and <span class="grammar">releases</span> oxygen into the air.`,
+    grammarFix: `"releases" &rarr; "release" (plural subject "Green plants").`,
+    factFix: `Plants absorb carbon dioxide (CO₂) during photosynthesis, not helium.`,
+    img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Jupiter is the <span class="fact">smallest</span> planet in our solar system and <span class="grammar">have</span> dozens of moons.`,
+    grammarFix: `"have" &rarr; "has" (singular subject "Jupiter").`,
+    factFix: `Jupiter is the largest planet in our solar system; Mercury is the smallest.`,
+    img: "https://images.unsplash.com/photo-1614314104100-8488e404b901?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Atlantic Ocean is the <span class="fact">largest</span> ocean on Earth and <span class="grammar">separate</span> Europe from America.`,
+    grammarFix: `"separate" &rarr; "separates" (singular subject "The Atlantic Ocean").`,
+    factFix: `The Pacific Ocean is the largest and deepest ocean on Earth.`,
+    img: "https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Diamonds are made of pure <span class="fact">iron</span> and <span class="grammar">is</span> the hardest natural substance on Earth.`,
+    grammarFix: `"is" &rarr; "are" (plural subject "Diamonds").`,
+    factFix: `Diamonds are made of pure crystallized carbon, not iron.`,
+    img: "https://images.unsplash.com/photo-1615655406736-b37c4fabf923?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Brazil is the largest country in <span class="fact">Europe</span>, and its people <span class="grammar">speaks</span> Portuguese.`,
+    grammarFix: `"speaks" &rarr; "speak" (plural subject "its people").`,
+    factFix: `Brazil is the largest country in South America, not Europe.`,
+    img: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Titanic <span class="grammar">sink</span> in the <span class="fact">Indian</span> Ocean in 1912 after hitting an iceberg.`,
+    grammarFix: `"sink" &rarr; "sank" (past simple tense required for 1912).`,
+    factFix: `The Titanic sank in the North Atlantic Ocean, not the Indian Ocean.`,
+    img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `A leap year <span class="grammar">occur</span> every four years and adds an extra day to <span class="fact">August</span>.`,
+    grammarFix: `"occur" &rarr; "occurs" (singular subject "A leap year").`,
+    factFix: `A leap year adds February 29, not a day in August.`,
+    img: "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The piano is a musical instrument that <span class="grammar">have</span> 88 <span class="fact">strings</span> you press with your fingers.`,
+    grammarFix: `"have" &rarr; "has" (singular antecedent "a musical instrument").`,
+    factFix: `A standard piano has 88 keys (not 88 strings; it actually has over 200 strings inside).`,
+    img: "https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Polar bears live in the <span class="fact">Sahara</span> and <span class="grammar">has</span> thick white fur to stay warm.`,
+    grammarFix: `"has" &rarr; "have" (plural subject "Polar bears").`,
+    factFix: `Polar bears live in the Arctic, not the Sahara Desert.`,
+    img: "https://images.unsplash.com/photo-1589656966895-2f33e7653819?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Alexander Fleming <span class="grammar">discover</span> <span class="fact">electricity</span> in 1928 while studying bacteria.`,
+    grammarFix: `"discover" &rarr; "discovered" (past simple tense required for 1928).`,
+    factFix: `Alexander Fleming discovered penicillin (the first antibiotic), not electricity.`,
+    img: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Sushi is a traditional dish from <span class="fact">Norway</span> that often <span class="grammar">contain</span> rice and raw fish.`,
+    grammarFix: `"contain" &rarr; "contains" (singular subject "a traditional dish").`,
+    factFix: `Sushi is a traditional dish from Japan, not Norway.`,
+    img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The human brain <span class="grammar">control</span> the nervous system and is protected by the <span class="fact">ribs</span>.`,
+    grammarFix: `"control" &rarr; "controls" (singular subject "The human brain").`,
+    factFix: `The brain is protected by the skull, whereas the ribs protect the heart and lungs.`,
+    img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Wolves hunt in packs and <span class="grammar">communicates</span> by <span class="fact">chirping</span> across long distances.`,
+    grammarFix: `"communicates" &rarr; "communicate" (plural subject "Wolves").`,
+    factFix: `Wolves communicate by howling, barking, and growling, not chirping.`,
+    img: "https://images.unsplash.com/photo-1564466809058-bf4114d55352?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Canada borders the <span class="fact">Mexican</span> border and <span class="grammar">cover</span> most of northern North America.`,
+    grammarFix: `"cover" &rarr; "covers" (singular subject "Canada").`,
+    factFix: `Canada shares its land border with the United States, not Mexico.`,
+    img: "https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Cacti store water in their thick stems and <span class="grammar">thrives</span> in <span class="fact">rainforest</span> environments.`,
+    grammarFix: `"thrives" &rarr; "thrive" (plural subject "Cacti").`,
+    factFix: `Cacti are adapted to dry desert environments, not rainforests.`,
+    img: "https://images.unsplash.com/photo-1459411552884-841db9b3cc2a?auto=format&fit=crop&w=800&q=80"
+  }
 ];
 
 const hardData = [
-  { text: `Isaac Newton observed a <span class="fact">pear</span> falling from a tree, which led him to develop ideas about gravity that <span class="grammar">was</span> later published in his work.`, img: "https://images.unsplash.com/photo-1568386453619-84c39639c4a9?auto=format&fit=crop&w=800&q=80" },
-  { text: `The capital of France is <span class="fact">Lyon</span>, which <span class="grammar">have</span> long been associated with art and culture.`, img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80" },
-  { text: `Water, which boils at <span class="fact">90</span> degrees Celsius, <span class="grammar">change</span> into steam when enough heat is applied.`, img: "https://images.unsplash.com/photo-1542103551-698d93e84646?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Earth <span class="grammar">orbit</span> the <span class="fact">Moon</span>, completing this motion once per year.`, img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" },
-  { text: `Shakespeare, who wrote <span class="fact">Hamlet</span>, often <span class="grammar">explore</span> themes that remain relevant today.`, img: "https://images.unsplash.com/photo-1583345227144-83540fef04b9?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Amazon River, which <span class="grammar">support</span> diverse ecosystems, is considered the <span class="fact">longest river</span>.`, img: "https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=800&q=80" },
-  { text: `Mount Everest is in <span class="fact">India</span>, attracting climbers who <span class="grammar">is</span> determined to reach the top.`, img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human body, which <span class="grammar">have</span> <span class="fact">706 bones</span>, relies on them for movement and protection.`, img: "https://images.unsplash.com/photo-1530210124550-912dc1381cb8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Light travels <span class="grammar">slower</span> than <span class="fact">sound</span>, which explains thunder delays.`, img: "https://images.unsplash.com/photo-1472141521881-95d0e87e2e39?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Earth, the <span class="fact">largest</span> planet, <span class="grammar">have</span> one natural satellite orbiting it.`, img: "https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=800&q=80" },
-  { text: `Mars, known as the <span class="fact">blue</span> planet, <span class="grammar">have</span> been explored extensively.`, img: "https://images.unsplash.com/photo-1614728894747-a83421e2b9c9?auto=format&fit=crop&w=800&q=80" },
-  { text: `Fish, which can breathe on <span class="fact">land</span>, <span class="grammar">lives</span> in aquatic environments.`, img: "https://images.unsplash.com/photo-1524704654690-b56c05c78a00?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Statue of Liberty, located in <span class="fact">London</span>, <span class="grammar">stand</span> as a symbol of freedom.`, img: "https://images.unsplash.com/photo-1502104034360-73176bb1e92e?auto=format&fit=crop&w=800&q=80" },
-  { text: `Elephants, the <span class="fact">slowest land animals</span>, <span class="grammar">weigh</span> several tons.`, img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human body, which <span class="grammar">contain</span> around <span class="fact">100 muscles</span>, relies on them for movement.`, img: "https://images.unsplash.com/photo-1532634896-267095c6d9a3?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Atlantic Ocean, the <span class="fact">largest ocean</span>, <span class="grammar">cover</span> much of Earth.`, img: "https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?auto=format&fit=crop&w=800&q=80" },
-  { text: `Bees, which produce a type of resin <span class="fact">milk</span>, <span class="grammar">helps</span> pollinate plants.`, img: "https://images.unsplash.com/photo-1581447110850-2508118029e2?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Moon revolves around the <span class="fact">Sun</span> and <span class="grammar">take</span> about a month to orbit Earth.`, img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80" },
-  { text: `Humans, who have <span class="fact">four</span> lungs, <span class="grammar">uses</span> them to breathe.`, img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80" },
-  { text: `Chocolate, made from <span class="fact">wheat</span>, <span class="grammar">comes</span> in various forms.`, img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Sahara Desert, the <span class="fact">wettest place on Earth</span>, <span class="grammar">receive</span> significant rainfall.`, img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" },
-  { text: `Birds, which have <span class="fact">teeth</span>, <span class="grammar">use</span> them to chew food.`, img: "https://images.unsplash.com/photo-1444464666168-49d633b867ad?auto=format&fit=crop&w=800&q=80" },
-  { text: `The human eye, which can see perfectly in <span class="fact">darkness</span>, <span class="grammar">detect</span> all colours clearly.`, img: "https://images.unsplash.com/photo-1544485340-799fc4536415?auto=format&fit=crop&w=800&q=80" },
-  { text: `Venus, the <span class="fact">coldest planet</span>, <span class="grammar">have</span> a dense atmosphere.`, img: "https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?auto=format&fit=crop&w=800&q=80" },
-  { text: `Trees, which produce <span class="fact">helium phosphate</span>, <span class="grammar">helps</span> clean the air.`, img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Eiffel Tower, in <span class="fact">Rome</span>, <span class="grammar">attract</span> millions of visitors.`, img: "https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=800&q=80" },
-  { text: `A week, which has <span class="fact">five</span> days, <span class="grammar">include</span> weekends.`, img: "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=800&q=80" },
-  { text: `The heart, located in the <span class="fact">head</span>, <span class="grammar">pump</span> blood.`, img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Cats, which are Earth's only <span class="fact">cold-blooded mammals</span>, <span class="grammar">lay</span> eggs.`, img: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" },
-  { text: `Rain, which falls <span class="fact">upwards</span>, <span class="grammar">form</span> clouds.`, img: "https://images.unsplash.com/photo-1534274988757-a28bf1a539d7?auto=format&fit=crop&w=800&q=80" },
-  { text: `Cars, which run on <span class="fact">water</span>, <span class="grammar">use</span> engines.`, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Snow, which can be <span class="fact">warm</span>, <span class="grammar">feel</span> hot.`, img: "https://images.unsplash.com/photo-1491002052546-bf38f186af56?auto=format&fit=crop&w=800&q=80" },
-  { text: `The ocean, made of <span class="fact">fresh water</span>, <span class="grammar">contain</span> fish.`, img: "https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=800&q=80" },
-  { text: `A circle, which has <span class="fact">corners</span>, <span class="grammar">are</span> a 360° circumference.`, img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80" },
-  { text: `Fire, which is <span class="fact">tepid</span>, <span class="grammar">produce</span> no heat.`, img: "https://images.unsplash.com/photo-1481349518771-20055b2a7b24?auto=format&fit=crop&w=800&q=80" },
-  { text: `Men, who can <span class="fact">breathe underwater</span>, <span class="grammar">survives</span> without oxygen.`, img: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" },
-  { text: `The sky, which is <span class="fact">green</span>, <span class="grammar">look</span> bright.`, img: "https://images.unsplash.com/photo-1532978379173-523e16f371f2?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Great Wall of China, which <span class="grammar">stretch</span> thousands of miles, was built for defence and ends in <span class="fact">Russia</span>.`, img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Sun, a <span class="fact">planet</span>, <span class="grammar">provide</span> essential energy for Earth.`, img: "https://images.unsplash.com/photo-1529788295308-1eace6f67388?auto=format&fit=crop&w=800&q=80" },
-  { text: `Penguins, which can <span class="fact">fly</span>, <span class="grammar">lives</span> in cold climates.`, img: "https://images.unsplash.com/photo-1517783999520-f068d7431a60?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Pacific Ocean, the <span class="fact">smallest ocean</span>, <span class="grammar">cover</span> much of Earth.`, img: "https://images.unsplash.com/photo-1439405326854-014607f694d7?auto=format&fit=crop&w=800&q=80" },
-  { text: `Einstein developed the theory of <span class="fact">evolution</span>, which <span class="grammar">change</span> physics.`, img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Moon, made of <span class="fact">gas</span>, <span class="grammar">reflect</span> sunlight at night.`, img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80" },
-  { text: `A triangle, which has <span class="fact">four</span> sides, <span class="grammar">is have</span> three angles.`, img: "https://images.unsplash.com/photo-1518331647614-7a1f04cd34cf?auto=format&fit=crop&w=800&q=80" },
-  { text: `Dogs, being <span class="fact">cold-blooded</span>, <span class="grammar">needs</span> external heat sources.`, img: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Nile, flowing through <span class="fact">Asia</span>, <span class="grammar">pass</span> several regions.`, img: "https://images.unsplash.com/photo-1544131411-ef94669e2f7a?auto=format&fit=crop&w=800&q=80" },
-  { text: `Plants, which produce oxygen, <span class="grammar">creates</span> energy from sunlight and <span class="fact">magic</span>.`, img: "https://images.unsplash.com/photo-1416874334013-99168016dd21?auto=format&fit=crop&w=800&q=80" },
-  { text: `The brain, located in the <span class="fact">stomach</span>, <span class="grammar">control</span> body functions.`, img: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=800&q=80" },
-  { text: `Jupiter, the <span class="fact">smallest planet</span>, <span class="grammar">have</span> strong gravity.`, img: "https://images.unsplash.com/photo-1614314104100-8488e404b901?auto=format&fit=crop&w=800&q=80" },
-  { text: `Ice melts at <span class="fact">10</span> degrees and <span class="grammar">turn</span> into water.`, img: "https://images.unsplash.com/photo-1551717725-6351717208d1?auto=format&fit=crop&w=800&q=80" },
-  { text: `Spiders, with <span class="fact">six</span> legs, <span class="grammar">is belong</span> to insects.`, img: "https://images.unsplash.com/photo-1533038590840-1cde6e668a91?auto=format&fit=crop&w=800&q=80" },
-  { text: `The Sahara, Earth's hottest desert, <span class="grammar">receive</span> heavy <span class="fact">rainfall once a year</span>.`, img: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" },
-  { text: `Birds, which are <span class="fact">mammals</span>, <span class="grammar">feed</span> their young milk.`, img: "https://images.unsplash.com/photo-1444464666168-49d633b867ad?auto=format&fit=crop&w=800&q=80" },
-  { text: `Sound travels <span class="fact">faster than light</span> and <span class="grammar">depend</span> on medium.`, img: "https://images.unsplash.com/photo-1478737270239-2fccd27ee1f3?auto=format&fit=crop&w=800&q=80" },
-  { text: `The heart pumps blood and <span class="grammar">circulate</span> <span class="fact">hydrogen</span>.`, img: "https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&w=800&q=80" },
-  { text: `Gold, which <span class="grammar">are</span> valuable, is widely used because it has a unique <span class="fact">blue colour</span>.`, img: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80" },
-  { text: `The internet began in <span class="fact">1910</span> and <span class="grammar">become</span> widespread later.`, img: "https://images.unsplash.com/photo-1509191432302-c23fd362c2aa?auto=format&fit=crop&w=800&q=80" },
-  { text: `Rainbows, which appear at <span class="fact">night</span>, <span class="grammar">is form</span> by light refraction.`, img: "https://images.unsplash.com/photo-1469533778471-92a68acc3633?auto=format&fit=crop&w=800&q=80" }
+  {
+    text: `Venus, which is the <span class="fact">coldest</span> planet in the solar system, <span class="grammar">have</span> a dense atmosphere of carbon dioxide.`,
+    grammarFix: `"have" &rarr; "has" (singular main subject "Venus" separated by a relative clause).`,
+    factFix: `Venus is the hottest planet in our solar system due to a runaway greenhouse effect.`,
+    img: "https://images.unsplash.com/photo-1614313913007-2b4ae8ce32d6?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Great Wall of China, which <span class="grammar">stretch</span> for thousands of miles, was built to protect against invasions from <span class="fact">Australia</span>.`,
+    grammarFix: `"stretch" &rarr; "stretches" (singular antecedent "The Great Wall of China").`,
+    factFix: `It was built along China's northern borders against Eurasian steppe nomads, not Australia.`,
+    img: "https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Leonardo da Vinci, who <span class="grammar">paint</span> the Mona Lisa in the 16th century, was born in <span class="fact">Spain</span>.`,
+    grammarFix: `"paint" &rarr; "painted" (past simple required for a finished historical action).`,
+    factFix: `Leonardo da Vinci was born in Vinci, in the Republic of Florence (modern-day Italy).`,
+    img: "https://images.unsplash.com/photo-1544485340-799fc4536415?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Whales, despite living in the ocean and resembling fish, <span class="grammar">is</span> actually <span class="fact">cold-blooded</span> mammals.`,
+    grammarFix: `"is" &rarr; "are" (plural subject "Whales").`,
+    factFix: `Whales are warm-blooded (endothermic) mammals, not cold-blooded.`,
+    img: "https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Gold, which <span class="grammar">have</span> been prized for millennia, is easily recognizable by its natural <span class="fact">blue</span> lustre.`,
+    grammarFix: `"have" &rarr; "has" (uncountable singular subject "Gold").`,
+    factFix: `Pure gold has a bright yellow (golden) metallic lustre, not blue.`,
+    img: "https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The World Wide Web, invented by Tim Berners-Lee in <span class="fact">1929</span>, <span class="grammar">were</span> first developed at CERN.`,
+    grammarFix: `"were" &rarr; "was" (singular subject "The World Wide Web").`,
+    factFix: `Tim Berners-Lee invented the World Wide Web in 1989, not 1929.`,
+    img: "https://images.unsplash.com/photo-1509191432302-c23fd362c2aa?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Rainbows, which occur when sunlight <span class="grammar">are</span> refracted by water droplets, always appear in the <span class="fact">same</span> direction as the Sun.`,
+    grammarFix: `"are" &rarr; "is" (uncountable singular noun "sunlight").`,
+    factFix: `Rainbows always appear in the section of sky directly opposite the Sun.`,
+    img: "https://images.unsplash.com/photo-1469533778471-92a68acc3633?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Bats, the only mammals capable of sustained flight, <span class="grammar">uses</span> <span class="fact">photosynthesis</span> to navigate in the dark.`,
+    grammarFix: `"uses" &rarr; "use" (plural subject "Bats").`,
+    factFix: `Bats use echolocation (sound waves), not photosynthesis, to navigate in the dark.`,
+    img: "https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Australia, which is both a country and a continent, <span class="grammar">have</span> <span class="fact">Sydney</span> as its official national capital.`,
+    grammarFix: `"have" &rarr; "has" (singular subject "Australia").`,
+    factFix: `Canberra is the capital city of Australia, not Sydney.`,
+    img: "https://images.unsplash.com/photo-1523482580672-f109ba8cb9be?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Sound waves, unlike electromagnetic light waves, <span class="grammar">travels</span> faster through a <span class="fact">vacuum</span> than through steel.`,
+    grammarFix: `"travels" &rarr; "travel" (plural subject "Sound waves").`,
+    factFix: `Sound cannot travel through a vacuum at all; it travels fastest through dense solids like steel.`,
+    img: "https://images.unsplash.com/photo-1478737270239-2fccd27ee1f3?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Neil Armstrong, who <span class="grammar">become</span> the first person to walk on the Moon in 1969, was a <span class="fact">Soviet</span> astronaut.`,
+    grammarFix: `"become" &rarr; "became" (past simple tense required for 1969).`,
+    factFix: `Neil Armstrong was an American NASA astronaut, not a Soviet cosmonaut.`,
+    img: "https://images.unsplash.com/photo-1532693322450-2cb5c511067d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Oxygen, which <span class="grammar">make</span> up roughly <span class="fact">78%</span> of Earth's atmosphere, is essential for human respiration.`,
+    grammarFix: `"make" &rarr; "makes" (uncountable singular subject "Oxygen").`,
+    factFix: `Nitrogen makes up ~78% of Earth's atmosphere; oxygen accounts for roughly 21%.`,
+    img: "https://images.unsplash.com/photo-1532978379173-523e16f371f2?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Mona Lisa, which <span class="grammar">hang</span> in the Louvre Museum in Paris, was painted by <span class="fact">Michelangelo</span>.`,
+    grammarFix: `"hang" &rarr; "hangs" (singular subject "The Mona Lisa").`,
+    factFix: `The Mona Lisa was painted by Leonardo da Vinci, not Michelangelo.`,
+    img: "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Mercury, despite being the planet closest to the <span class="fact">Moon</span>, <span class="grammar">have</span> no moons of its own.`,
+    grammarFix: `"have" &rarr; "has" (singular subject "Mercury").`,
+    factFix: `Mercury is the planet closest to the Sun, not the Moon.`,
+    img: "https://images.unsplash.com/photo-1614732414444-096e5f1122d5?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Antibiotics, which <span class="grammar">was</span> revolutionary in 20th-century medicine, are effective against <span class="fact">viral</span> infections like the flu.`,
+    grammarFix: `"was" &rarr; "were" (plural antecedent "Antibiotics").`,
+    factFix: `Antibiotics treat bacterial infections, not viral infections such as influenza.`,
+    img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Mount Kilimanjaro, the highest peak in <span class="fact">South America</span>, <span class="grammar">attract</span> thousands of trekkers each year.`,
+    grammarFix: `"attract" &rarr; "attracts" (singular subject "Mount Kilimanjaro").`,
+    factFix: `Mount Kilimanjaro is in Tanzania, Africa, not South America.`,
+    img: "https://images.unsplash.com/photo-1589553416260-f586c8f1514f?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Octopuses, which <span class="grammar">possesses</span> three hearts and blue blood, are classified as <span class="fact">reptiles</span>.`,
+    grammarFix: `"possesses" &rarr; "possess" (plural antecedent "Octopuses").`,
+    factFix: `Octopuses are soft-bodied cephalopod molluscs, not reptiles.`,
+    img: "https://images.unsplash.com/photo-1545671913-b89ac1b4ac10?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Panama Canal, which <span class="grammar">connect</span> the Atlantic and Pacific Oceans, was completed in <span class="fact">1714</span>.`,
+    grammarFix: `"connect" &rarr; "connects" (singular subject "The Panama Canal").`,
+    factFix: `The Panama Canal opened in 1914, not 1714.`,
+    img: "https://images.unsplash.com/photo-1524522173746-f628baad3644?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Pluto, which <span class="grammar">were</span> reclassified as a dwarf planet in 2006, lies inside the orbit of <span class="fact">Mars</span>.`,
+    grammarFix: `"were" &rarr; "was" (singular subject "Pluto").`,
+    factFix: `Pluto orbits in the Kuiper Belt beyond Neptune, far outside Mars's orbit.`,
+    img: "https://images.unsplash.com/photo-1614314104100-8488e404b901?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Marie Curie, who <span class="grammar">win</span> two Nobel Prizes, is renowned for her pioneering research on <span class="fact">botany</span>.`,
+    grammarFix: `"win" &rarr; "won" (past simple required for a historical figure).`,
+    factFix: `Marie Curie pioneered research on radioactivity, not botany.`,
+    img: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Amazon Rainforest, often called the lungs of the planet, <span class="grammar">span</span> across nine countries in <span class="fact">Asia</span>.`,
+    grammarFix: `"span" &rarr; "spans" (singular subject "The Amazon Rainforest").`,
+    factFix: `The Amazon Rainforest is located in South America, not Asia.`,
+    img: "https://images.unsplash.com/photo-1516939884455-1445c8652f83?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Sharks, whose skeletons <span class="grammar">is</span> made of flexible cartilage rather than bone, are <span class="fact">mammals</span>.`,
+    grammarFix: `"is" &rarr; "are" (plural subject "skeletons").`,
+    factFix: `Sharks are cartilaginous fish, not mammals.`,
+    img: "https://images.unsplash.com/photo-1560275619-4662e36fa65c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `The Rosetta Stone, which <span class="grammar">help</span> scholars decipher Egyptian hieroglyphs, is currently housed in <span class="fact">Athens</span>.`,
+    grammarFix: `"help" &rarr; "helped" (past simple for the historical decipherment).`,
+    factFix: `The Rosetta Stone has been on display at the British Museum in London since 1802.`,
+    img: "https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Helium, the second lightest element in the universe, <span class="grammar">are</span> completely <span class="fact">flammable</span>.`,
+    grammarFix: `"are" &rarr; "is" (uncountable singular subject "Helium").`,
+    factFix: `Helium is a non-flammable noble gas (unlike hydrogen, which is highly flammable).`,
+    img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    text: `Vincent van Gogh, who <span class="grammar">paint</span> The Starry Night in 1889, was a <span class="fact">French</span> post-impressionist artist.`,
+    grammarFix: `"paint" &rarr; "painted" (past simple tense required for 1889).`,
+    factFix: `Vincent van Gogh was Dutch (from the Netherlands), though he worked in France.`,
+    img: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80"
+  }
 ];
 
-
-let data = [];
+let currentData = [];
 let pool = [];
+let questionCount = 0;
+let currentItem = null;
+
+const introScreen = document.getElementById("introScreen");
+const modeScreen = document.getElementById("modeScreen");
+const gameContainer = document.getElementById("gameContainer");
+const levelBadge = document.getElementById("levelBadge");
+const counterText = document.getElementById("counterText");
+const textEl = document.getElementById("text");
+const answerBox = document.getElementById("answerBox");
+const grammarFixText = document.getElementById("grammarFixText");
+const factFixText = document.getElementById("factFixText");
+const imageBox = document.getElementById("imageBox");
+const imageEl = document.getElementById("image");
+
 document.getElementById("startBtn").addEventListener("click", () => {
-  sounds.click.play().catch(()=>{});
-  document.getElementById("introScreen").classList.add("hidden");
-  document.getElementById("modeScreen").classList.remove("hidden");
+  sounds.click();
+  introScreen.classList.add("hidden");
+  modeScreen.classList.remove("hidden");
 });
 
 document.querySelectorAll(".modeBtn").forEach(btn => {
   btn.addEventListener("click", () => {
-    const mode = btn.textContent.toLowerCase();
+    const mode = btn.getAttribute("data-mode");
     selectMode(mode);
   });
 });
 
 function selectMode(mode) {
-  sounds.click.play().catch(()=>{});
-  data = mode === "easy" ? easyData : hardData;
-  pool = [...data];
-  document.getElementById("modeScreen").classList.add("hidden");
-  document.querySelector(".container").classList.remove("hidden");
-  
+  sounds.click();
+  if (mode === "easy") {
+    currentData = easyData;
+    levelBadge.textContent = "Easier";
+    levelBadge.className = "level-tag tag-easy";
+  } else if (mode === "medium") {
+    currentData = mediumData;
+    levelBadge.textContent = "Medium";
+    levelBadge.className = "level-tag tag-medium";
+  } else {
+    currentData = hardData;
+    levelBadge.textContent = "Hard";
+    levelBadge.className = "level-tag tag-hard";
+  }
+
+  pool = [...currentData];
+  questionCount = 0;
+
+  modeScreen.classList.add("hidden");
+  gameContainer.classList.remove("hidden");
   nextQuestion();
 }
 
 function nextQuestion() {
-  if (pool.length === 0) pool = [...data];
+  if (pool.length === 0) {
+    pool = [...currentData];
+    questionCount = 0;
+  }
+  questionCount++;
+  counterText.textContent = `Statement ${questionCount} of ${currentData.length}`;
+
   const index = Math.floor(Math.random() * pool.length);
-  const item = pool.splice(index, 1)[0];
-  loadQuestion(item);
+  currentItem = pool.splice(index, 1)[0];
+  loadQuestion(currentItem);
 }
 
 function loadQuestion(item) {
-  const imageBox = document.getElementById("imageBox");
-  const textEl = document.getElementById("text");
-  const imageEl = document.getElementById("image");
+  answerBox.classList.add("hidden");
+  textEl.innerHTML = item.text;
+  grammarFixText.innerHTML = item.grammarFix;
+  factFixText.innerHTML = item.factFix;
 
-  // 1. RESET: Remove any old placeholders and show the image element again
   const oldPlaceholder = imageBox.querySelector(".image-placeholder");
   if (oldPlaceholder) oldPlaceholder.remove();
-  imageEl.style.display = "block"; 
-  
-  // 2. Set the text
-  textEl.innerHTML = item.text;
-  
-  // 3. Set the image source
-  if (item.img) {
-    imageEl.src = item.img;
-    imageEl.style.display = "block"; 
+  imageBox.classList.remove("visible");
 
-    imageEl.onerror = function() {
-      this.style.display = "none"; 
+  if (item.img) {
+    imageEl.style.display = "block";
+    imageEl.src = item.img;
+    imageEl.onload = () => {
+      imageBox.classList.add("visible");
+    };
+    imageEl.onerror = function () {
+      this.style.display = "none";
       const placeholder = document.createElement("div");
       placeholder.className = "image-placeholder";
-      placeholder.innerHTML = "<span>📷 Image currently unavailable</span>";
+      placeholder.textContent = "Visual clue unavailable";
       imageBox.appendChild(placeholder);
+      imageBox.classList.add("visible");
     };
   }
-  
-  // 4. Trigger the fade-in animation
-  imageBox.style.display = "block";
-  imageBox.classList.remove("fade-in-active");
-  
-  // Force a browser reflow so the animation restarts
-  void imageBox.offsetWidth; 
-  
-  imageBox.classList.add("fade-in-active");
-  
-} 
-
-function reveal() {
-  sounds.reveal.play().catch(()=>{});
-  // The image is already visible, so we don't need to change display here
 }
 
-document.getElementById("grammarBtn").onclick = () => {
-  sounds.click.play().catch(()=>{});
+document.getElementById("grammarBtn").addEventListener("click", () => {
+  sounds.reveal();
   document.querySelectorAll(".grammar").forEach(el => el.classList.add("highlight-grammar"));
-  reveal();
-};
+});
 
-document.getElementById("factBtn").onclick = () => {
-  sounds.click.play().catch(()=>{});
+document.getElementById("factBtn").addEventListener("click", () => {
+  sounds.reveal();
   document.querySelectorAll(".fact").forEach(el => el.classList.add("highlight-fact"));
-  reveal();
-};
+});
 
-document.getElementById("nextBtn").onclick = () => {
-  sounds.click.play().catch(()=>{});
+document.getElementById("fixBtn").addEventListener("click", () => {
+  sounds.reveal();
+  document.querySelectorAll(".grammar").forEach(el => el.classList.add("highlight-grammar"));
+  document.querySelectorAll(".fact").forEach(el => el.classList.add("highlight-fact"));
+  answerBox.classList.remove("hidden");
+});
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  sounds.click();
   nextQuestion();
-};
+});
 
-document.getElementById("homeBtn").onclick = () => {
-  document.getElementById("modeScreen").classList.add("hidden");
-  document.getElementById("introScreen").classList.remove("hidden");
-  document.querySelector(".container").classList.add("hidden"); 
-  
-  document.getElementById("text").innerHTML = "Choose a mode";
-};
+document.getElementById("homeBtn").addEventListener("click", () => {
+  sounds.click();
+  gameContainer.classList.add("hidden");
+  modeScreen.classList.remove("hidden");
+});
 </script>
 </body>
 </html>
