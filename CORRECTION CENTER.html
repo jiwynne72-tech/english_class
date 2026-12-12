@@ -265,33 +265,42 @@
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 16px;
-    padding: 22px 20px;
+    padding: 22px 24px;
     margin-bottom: 16px;
     min-height: 105px;
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 0 6px;
   }
 
-  #text span {
+  #statementText {
+    width: 100%;
+    text-align: center;
+    text-wrap: balance;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  #statementText span {
+    display: inline;
     transition: all 0.25s ease;
     border-radius: 6px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
 
   /* HIGHLIGHTS */
   .highlight-grammar {
     color: var(--grammar-color);
     background: var(--grammar-bg);
-    padding: 1px 7px;
+    padding: 1px 6px;
     box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
   }
 
   .highlight-fact {
     color: var(--fact-color);
     background: var(--fact-bg);
-    padding: 1px 7px;
+    padding: 1px 6px;
     box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.25);
   }
 
@@ -479,6 +488,9 @@
       padding: 16px;
       border-radius: 18px;
     }
+    #text {
+      padding: 18px 16px;
+    }
     .controls button {
       flex: 1 1 45%;
       justify-content: center;
@@ -543,7 +555,9 @@
 
   <p class="instruction-hint">Find <strong>one grammar mistake</strong> and <strong>one factual mistake</strong>, then click to reveal.</p>
 
-  <div id="text">Loading statement...</div>
+  <div id="text">
+    <p id="statementText">Loading statement...</p>
+  </div>
 
   <div id="answerBox" class="hidden">
     <p><span class="ans-g">Grammar Fix:</span> <span id="grammarFixText"></span></p>
@@ -1093,7 +1107,7 @@ const modeScreen = document.getElementById("modeScreen");
 const gameContainer = document.getElementById("gameContainer");
 const levelBadge = document.getElementById("levelBadge");
 const counterText = document.getElementById("counterText");
-const textEl = document.getElementById("text");
+const statementTextEl = document.getElementById("statementText");
 const answerBox = document.getElementById("answerBox");
 const grammarFixText = document.getElementById("grammarFixText");
 const factFixText = document.getElementById("factFixText");
@@ -1152,7 +1166,7 @@ function nextQuestion() {
 
 function loadQuestion(item) {
   answerBox.classList.add("hidden");
-  textEl.innerHTML = item.text;
+  statementTextEl.innerHTML = item.text;
   grammarFixText.innerHTML = item.grammarFix;
   factFixText.innerHTML = item.factFix;
 
